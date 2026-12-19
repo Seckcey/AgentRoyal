@@ -36,7 +36,7 @@ export function Market(){
     <Panel title="Your portfolio" icon={Coins} tools={<span className="gold">Play points only</span>}>
       <div className="metrics four"><div>Total value<b>{pts(total)} pts</b></div><div>Free points<b>{pts(book.cash)}</b></div>
         <div>Gain on holdings<b><Delta n={(total-100000-book.realized)/100}/></b></div><div>Gain on sales<b><Delta n={book.realized/100}/></b></div></div>
-      {!canTrade?<p>You governed here this season. <button className="text" onClick={()=>chooseWorld(1-w.id,'Market')}>Trade in {WORLDS[1-w.id]}</button></p>:
+      {!canTrade?<p>You governed here this season. <button className="text" onClick={()=>chooseWorld(1-w.id,'Markets')}>Trade in {WORLDS[1-w.id]}</button></p>:
         <p>Start with 1,000 points in each world. {practice?'Advance one practice turn to settle.':'Orders settle at the next 15-minute turn. Trading here closes builder entry in this world for the season.'} No deposits or withdrawals.</p>}
       {o&&<div className="pending"><Clock size={20}/><span>Pending · {o.side} {o.qty} {NAMES[o.country]} at a limit of {pts(o.limit)} · Turn {o.tick}</span>
         <button className="minor" disabled={busy} onClick={()=>act({type:'cancel'},'Order canceled.')}>Cancel order</button></div>}
@@ -50,7 +50,7 @@ export function Market(){
           <td><Line values={c.prices} title={c.name+' price history'}/></td><td>{lot.qty}</td><td><Delta n={(c.price*lot.qty-lot.cost)/100}/></td>
           <td><button className="minor" disabled={!canTrade||!!o} onClick={()=>open('order',c.id)}>Trade</button></td></tr>
         })}</tbody></table></div>
-      <details><summary>Who sets prices and pays sellers?</summary><p>The league estimates each unit from production, score, land, treasury and debt. The world value is the sum of all six quotes times 1,000 units each. Buying does not move the score or quote.</p><p>A simulated exchange starts with 1,000 units and 1,000 points per country. Orders settle in submission order. When the exchange runs out of points or units it can fill only part of an order, or none. A displayed gain becomes final only after a sale.</p></details>
+      <details><summary>Who sets prices and pays sellers?</summary><p>The league estimates each unit from GDP, power, budget and new debt. The world value is the sum of all eight quotes times 1,000 units each. Buying does not move the score or quote.</p><p>A simulated exchange starts with 1,000 units and 1,000 points per country. Orders settle in submission order. When the exchange runs out of points or units it can fill only part of an order, or none. A displayed gain becomes final only after a sale.</p></details>
     </Panel>
     <Panel title="Order history" icon={Receipt}>
       {book.receipts.length?book.receipts.map(r=><div className="record" key={r.tick}><Flag i={r.country}/><span>Turn {r.tick} · {r.side} {NAMES[r.country]}</span><span>{r.filled}/{r.qty} at {pts(r.price)}</span><b>{r.reason}</b>{r.side==='sell'&&<Delta n={r.gain/100} suffix=" pts"/>}</div>):<p>Your next completed or expired order will appear here.</p>}

@@ -4,7 +4,7 @@ import {compare,simulation,run} from '../client/practice.js'
 import {house} from '../shared/rules.js'
 test('same-seat benchmark uses identical starting conditions',()=>{
   const report=compare(house(4))
-  assert.equal(report.rows.length,6)
+  assert.equal(report.rows.length,8)
   assert.equal(report.rows[4].delta,0)
 })
 test('a one-day jump matches the outcome of 96 individual turns',()=>{
@@ -14,6 +14,8 @@ test('a one-day jump matches the outcome of 96 individual turns',()=>{
   const fast=run(from,96)
   assert.deepEqual(fast.world,slow.world)
   assert.equal(fast.mine.points,slow.mine.points)
-  assert.equal(fast.events.length,576)
-  assert.equal(from.world.tick,1)
+  assert.equal(fast.mine.edge,slow.mine.edge)
+  assert.notEqual(fast.mine.edge,0)
+  assert.equal(fast.events.length,768)
+  assert.equal(from.world.tick,0)
 })

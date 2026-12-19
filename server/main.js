@@ -6,8 +6,8 @@ import {gzipSync} from 'node:zlib'
 import {createLeague,Invalid} from './league.js'
 import {WORLDS} from '../shared/rules.js'
 
-const league=createLeague(process.env.DB_PATH||'agentroyal.sqlite')
-const types={'.txt':'text/plain; charset=utf-8','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.webp':'image/webp','.html':'text/html'}
+const league=createLeague(process.env.DB_PATH||'earth-v1.sqlite')
+const types={'.json':'application/json','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.webp':'image/webp','.html':'text/html'}
 const files=new Map()
 function collect(folder){
   for(const entry of readdirSync(folder,{withFileTypes:true})){
@@ -16,7 +16,7 @@ function collect(folder){
     const type=types[extname(path)]
     if(!type)continue
     const data=readFileSync(path)
-    files.set('/'+relative('dist',path).replaceAll('\\','/'),{type,data,zip:type.startsWith('text/')?gzipSync(data):null})
+    files.set('/'+relative('dist',path).replaceAll('\\','/'),{type,data,zip:type.startsWith('text/')||type==='application/json'?gzipSync(data):null})
   }
 }
 collect('dist')
@@ -54,7 +54,7 @@ const server=http.createServer({maxHeaderSize:16384,requestTimeout:15000,headers
     const url=new URL(req.url,'http://local')
     const path=url.pathname
     const get=['GET','HEAD'].includes(req.method)
-    const player=(req.headers.cookie||'').match(/(?:^|;\s*)ar_player=([0-9a-f]{48})(?:;|$)/)?.[1]
+    const player=(req.headers.cookie||'').match(/(?:^|;\s*)ar_earth=([0-9a-f]{48})(?:;|$)/)?.[1]
     if(get && path==='/healthz') {
       tick()
       return json({ok:true,game:'AgentRoyal',revision:process.env.REVISION||'local',worlds:WORLDS})
@@ -83,7 +83,7 @@ const server=http.createServer({maxHeaderSize:16384,requestTimeout:15000,headers
       const id=readWorld(url)
       league.act(id,key,command)
       const secure=req.headers['x-forwarded-proto']==='https'||req.headers.host?.split(':')[0]==='ar.8westit.com'
-      res.setHeader('Set-Cookie','ar_player='+key+'; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax'+(secure?'; Secure':''))
+      res.setHeader('Set-Cookie','ar_earth='+key+'; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax'+(secure?'; Secure':''))
       return json(league.view(id,key))
     }
     const file=files.get(path==='/'?'/index.html':path)

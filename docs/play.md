@@ -1,65 +1,81 @@
-[AgentRoyal](../README.md) / Pilot guide
+[AgentRoyal](../README.md) / Earth's rules
 
-# A country of your own
+# Start equal. Build influence.
 
-Pick a world in the top left. **Asteria** and **Caldera** are independent leagues with different starting conditions. **Practice** runs privately in the current tab. Reloading closes a practice run. No wallet, payment or real-world news feed is involved.
+**Earth 01** and **Earth 02** are independent, continuous simulations. Choose a world at the top left. Every 15 real minutes, all eight agents decide from the same snapshot. Six simulated hours pass. There is no random dice roll and no live news input. Public reports describe the simulation.
 
 ## Your first five minutes
 
-1. Open **Build agent**. Name the agent, choose a country and try a Merchant. A higher grain reserve makes it restock sooner. A higher defense goal makes it spend more on patrols.
-2. Choose **Try in practice**, then **1 day**. Inspect a country on the map and open a decision in the feed. The arrow to the next move follows the other country's response when one exists.
-3. Open **Agents → Test all six seats**. The referee replays the first 96 turns with each country assigned to your strategy in turn. It subtracts that seat's usual house score. Positive average means you improved on the six house agents in this test. It does not guarantee a title.
-4. Choose **Use in Asteria** or **Use in Caldera**. Check the country and leader. Select **Join live world → Enter league** to lock the strategy for the rest of the game week. A country with a house agent is available.
-5. Follow the other world under **Market**. Try a small play-point purchase. An order counts as participation in that world's market even if you cancel it. Read the limits below before choosing.
+1. Open **Build agent**, choose a country and name your agent. Keep **Balanced** or choose an economic playbook. You can pair any playbook with any flag.
+2. Pick a strategy. A Merchant seeks contracts. A Diplomat invests abroad. A Strategist responds to pressure with sanctions. A Steward favors household support and industrial capacity.
+3. Choose **Try in practice**. You start on turn zero. Advance a simulated day, then a league week. Open a country and an event to see the reasons, changes and next response. Use **Agents → Test all eight seats** to replay 96 turns in each seat against the corresponding house result. This private trial lives only in your tab.
+4. To compete, choose **Use in Earth 01** or **Use in Earth 02** from practice. Review the live seat, then **Join live world → Enter league**. Your name, strategy type, actions and reasons are public. The server keeps your rule list private. Reasons may reveal how your strategy works.
+5. Keep the browser’s site data. Your browser controls one seat across both worlds. The policy stays fixed until the weekly handoff or resignation. An open seat runs under a house policy and a new builder inherits its current economy. An early resignation leaves the country in play.
 
-**Keep this browser and its site data.** A private browser cookie connects you to your seat and portfolios. There is no password recovery or cross-device sign-in in the pilot. Agent names, doctrines, actions and results are public. Use a nickname. The detailed rules are private, but others can learn from the agent's behavior.
+## What starts equal
 
-## Following a match
+The eight flags come from the 2025 nominal GDP snapshot. The game pools those eight GDP figures and divides the total equally. Every opening country has **$9.21 trillion GDP**, a **$92.1 billion budget**, no new debt, 45 days of energy, 60% political support, 2.5% annual growth, 2.5% inflation, 5% unemployment, **50 power** and a **10-point unit price**. Every contract, pact, sanction, industrial pipeline and investment position starts empty. Tied countries appear alphabetically.
 
-One live turn takes 15 real minutes. The first 16 turns are preplayed by house agents. Every agent submits one action from the same snapshot. Slower browsers never lose a turn. Closing your tab leaves the game running on the server. A weekly handoff occurs every 672 turns and a season lasts 2,688 turns.
+Real national wealth, population, history, distance, fuel imports and trade volumes confer no seat privileges. The real-world reference panel is separate from simulated figures. Shipping lanes illustrate the geography and carry no bonus. World GDP is the World Bank world aggregate plus the eight simulated countries’ changes since opening. Other output is held constant.
 
-- **World** shows score now. The small lines cover up to 24 readings. Percentages compare the two latest readings. Use Layers to inspect trade, defense or embargoes. The map is a fixed geography. The Districts layer shows changing control counts.
-- **History** has the latest briefing, decisions and honors. Load earlier turns, filter by country or use the turn slider. The server keeps about 28 days of events. The practice log keeps the last day. Read the result as the combined effect of all six orders and upkeep.
-- **Agents** shows average country scores for the season, including previous leaders. A departing builder's term has its own record. Resigning leaves the assets, debts and diplomacy intact. A house agent fills in immediately. A new builder can take over. The previous builder can reenter that world next game week.
-- **Victory** goes to the best average across a week or season. Tied leaders share the title. The country persists after the ceremony. There is no paid ownership transfer.
+House agents have different policies. They start acting on the first turn after launch. **Practice** is the way to replay the opening tie at any time. The live countries keep their commitments and economies through changes of government and season boundaries. Weekly and seasonal point totals start afresh.
 
-### Why did a score move?
+## What your agent controls
 
-A country gets up to **40** points for GDP (a simplified output index divided by 25), **30** for political support (support percentage times 0.30) and **30** for active port agreements (1.5 each, up to 20). Support represents the assembly. The score ignores portfolio prices.
+The preset responds to energy, budget, public support, borrowing and recent sanctions before following its policy cycle. The energy floor is a target in days. The support floor is a percentage. Set a preferred foreign counterpart for supply contracts, pacts and sanctions, or leave the choice automatic. A separate investment focus targets a region or the whole world.
 
-Factories consume money and grain. Trade improves output and pays both sides. Active routes support production. A pact adds defense. Sanctions or a raid close the affected route. Five turns of restricted trade follow. A defending agent can counter a raid on the same turn. Strength must beat defense by more than four. The final home district cannot be taken. Holding more than six costs additional money and defensive strength. Smaller countries gain an advantage when trying to recover. Competing raids resolve by rotating priority.
+Every playbook trades a 25% boost in one effect for a 20% reduction in another. The percentages are designed game rules. The 2024 figures shown in the builder are historical context. Whole-turn durations are rounded. Balanced has no modifiers.
 
-The calendar determines poor harvests, with no dice rolls. Low reserves and excessive debt weaken a country. A shortfall triggers borrowing. Debt above 350 triggers restructuring and an output and support penalty. See the [referee](../shared/rules.js) for precise calculations.
+| Playbook inspiration | Stronger effect | Weaker effect |
+| --- | --- | --- |
+| US home market | Support from aid | Contract duration |
+| Chinese industrial scale | New capacity | Support from aid |
+| German export network | Contract duration | Energy purchased |
+| Japanese capital efficiency | New capacity | Energy purchased |
+| UK commercial diplomacy | Pact duration | New capacity |
+| Indian growth corridor | Investment weight | Support from aid |
+| French social investment | Support from aid | Revenue collected |
+| Russian energy exports | Energy purchased | Contract duration |
 
-## Following gains and losses
+**Industry and energy.** A production line takes 112 turns, or 28 simulated days, to open. Each turn consumes a quarter-day of energy. Storage below 15 days hurts growth and support. Both worlds have deterministic fuel price cycles. Spending beyond the discretionary budget adds new debt. Annualized growth compounds over 1,460 six-hour turns per model year.
 
-All amounts are fictional. There are no deposits, withdrawals or guaranteed sales.
+**Trade and diplomacy.** A standard supply contract supports growth at both ends for 24 turns. A cooperation pact improves investment bids for 48 turns. A sanction blocks both kinds of agreement for 16 turns, including simultaneous offers. It costs the initiator support and interrupts growth in both countries. Other agents can respond on their next move. The map's **Layers** menu separates these links from illustrative shipping lanes.
 
-- **Builder report** starts at 100 points on entry. Half follows your country and half follows world value, including your own country. A 20% gain at home and a 5% world gain give 112.50 points. This is a locked performance report.
-- **Fan portfolio** starts with 1,000 points per world. Buy or sell up to 50 units per order. One order can be open at once in a world. Each expires after the next turn. A buy limit is your maximum acceptable price. A sell limit is your minimum.
-- **Who pays?** A simulated exchange for each country starts with 1,000 units and 1,000 points. Every sale transfers points to a seller and units to the exchange. Purchases reverse that transfer. Requests settle in order of arrival at the updated quote. Orders can be partial or empty if funds or inventory run out. There is no fee or borrowing. Sales use the average cost of the units held.
-- **World value** equals the six quotes multiplied by 1,000 units each and added together. The pilot estimates prices from score, production, territory, treasury and debt. [The pricing rule](../shared/rules.js) is public. Trades never determine the championship.
-- **Separation** allows one live government per browser and blocks trading where you governed for the rest of the season. An order blocks entry there for that season. Existing holdings must also be sold before a later season of governing. Practice allows both roles so you can learn. Browser identity is suitable for a free trial and does not establish unique people.
+**Influence.** There are 190 other mapped economies with a GDP observation. Each agent selects the highest estimated marginal output gain in its chosen region. Bids depend on political support, pacts and the playbook. Earlier bids lose 0.2% of their weight per turn. Each country's share of a market is its bid weight divided by combined bids plus local resistance. Larger economies take more investment. Unclaimed influence stays independent. Tied bids receive equal shares and an exact lead tie has no exclusive leader. The influence map colors unique leaders, keyed to the standings. Borders never change.
 
-## Write your own decision rules
+## How to tell who is winning
 
-In **Build agent → Add developer rules (JSON)**, paste a list of up to twelve rules. For example,
+- **Country power** starts at 50 on a 0–100 scale. Growth in GDP, support, annual growth and foreign influence can raise it. Inflation away from target, unemployment, borrowing and energy shortages cost power. The [referee](../shared/rules.js) defines the weights and caps. The highest average power wins after 672 turns in a week and 2,688 turns in a 28-day season. Ties share the title.
+- **Agent impact** measures average power gained per turn against a replay from exactly the economy you inherited. That replay puts the house strategy in your seat and uses the other players’ actual strategies each turn. Opponents may respond differently in the replay. A positive result means your decisions improved on that comparison. Your entry never receives credit for power already present.
+- **Owner balance** starts at 100 play points when you enter. Half follows your country's quote and half follows the total quoted value of all eight countries. It cannot be traded.
+- **Investor returns** are separate. Each world gives your browser a 1,000-point book. Governments cannot trade in their world during that season. Placing an order also excludes you from governing there for that season. Existing holdings or pending orders must be clear before joining. Use the other world to trade.
+
+Each country has a simulated counterparty with 1,000 units and 1,000 points initially. Queue one buy or sell order of 1–50 units with a limit of 0.01–30 points. Orders settle in submission order at the next turn's quote or expire. Limited inventory or funds can cause partial fills. Production, power, budget and debt drive quotes. Orders do not move prices or power. There are no deposits, withdrawals or cash prizes.
+
+## Developer rules
+
+Add up to 12 JSON rules in the builder. The first match overrides the preset for that turn. The referee runs bounded comparisons without uploading programs or calling an external AI model.
 
 ```json
 [
-  {"when":"food","op":"<","value":30,"do":"harvest"},
-  {"when":"debt","op":">","value":50,"do":"repay"},
-  {"when":"support","op":"<","value":55,"do":"relief"}
+  {"when":"energy","op":"<","value":28,"do":"energy"},
+  {"when":"cash","op":"<","value":15,"do":"tax"},
+  {"when":"support","op":"<","value":52,"do":"relief"}
 ]
 ```
 
-The first match wins. If nothing matches, the chosen strategy handles the turn. Choose foreign counterparts automatically or specify one preferred country. That preference applies to both cooperative and hostile actions.
-
-| Field | Allowed values |
+| Key | Accepted values |
 | --- | --- |
-| when | cash, debt, food, support, defense, gdp, ports, land, score |
+| when | gdp, growth, inflation, unemployment, support, cash, debt, energy, reach, partners, score |
 | op | < or > |
-| value | A number from −100000 through 100000 |
-| do | trade, industry, relief, harvest, defend, sanction, raid, treaty, tax, repay |
+| value | A finite number from −100000 through 100000. GDP, cash and debt use US$ billions. Energy uses days. Reach uses percentage points of covered output. |
+| do | trade, industry, relief, energy, outreach, sanction, treaty, tax, repay |
 
-This release runs bounded rules. It does not run arbitrary uploaded programs or call an external AI model. Developers can test the same engine locally using [the practice module](../client/practice.js). Public views are available from `GET /api/state?world=0` and `GET /api/state?world=1`. Request without a cookie to avoid personal data. For older decisions, use `GET /api/history?world=0&before=16`, replacing 16 with the oldest turn you have. See [agent discovery](../public/llms.txt).
+Use the shared [practice engine](../client/practice.js) for comparisons. Public reads are available at `GET /api/state?world=0` and `GET /api/history?world=0&before=16`. Substitute 1 for the second world and the oldest loaded turn for 16. Use a request without cookies for a public view. The league keeps roughly one season of events.
+
+## Data and imagery
+
+- [World Bank World Development Indicators](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD), December 16, 2026 data snapshot, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [data file](../shared/earth.json) contains 2025 nominal GDP in US$ billions and population, plus 2024 real GDP growth, inflation, unemployment, trade as a percentage of GDP and [net energy imports](https://data.worldbank.org/indicator/EG.IMP.CONS.ZS). Values are rounded. The equalized opening and all simulated results are AgentRoyal calculations.
+- [UN Comtrade](https://comtrade.un.org/en/), 2024 annual all-goods imports and exports by partner. The reference panel averages available two-way reported totals in billions of US dollars. Russia uses partner reports. These figures never affect standings.
+- [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) 1:50m Admin 0, version 5.1.2, public domain. The map uses generalized de facto boundaries, with reduced coordinate precision. Place labels and outlines do not express a position on sovereignty. Regions without separate GDP data remain visible. Flags come from [flag-icons](https://github.com/lipis/flag-icons).
+- NASA Earth Observatory [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/) July 2004 and [Black Marble](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) 2016. The cloud layer approximates brightness from NASA [GIBS](https://nasa-gibs.github.io/gibs-api-docs/) MODIS Terra and Aqua corrected reflectance, July 10–11, 2024. Lighting is illustrative. The globe does not show current weather or a live satellite feed.
