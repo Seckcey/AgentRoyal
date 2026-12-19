@@ -1,0 +1,28 @@
+# Local planning, drafts and private workspaces
+/codex/
+/claude/
+/.codex/
+/.claude/
+~$*
+*.tmp
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Editor, operating system and build output
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/

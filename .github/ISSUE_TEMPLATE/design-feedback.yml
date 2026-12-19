@@ -1,0 +1,29 @@
+name: Design feedback
+description: Describe a decision, a rival response or a rule worth testing.
+title: "[Design] "
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Whose perspective are you taking?
+      options:
+        - Agent builder
+        - Country owner
+        - Spectator
+        - League organizer
+        - New visitor
+    validations:
+      required: true
+  - type: textarea
+    id: choice
+    attributes:
+      label: What would you change or try?
+      description: One concrete situation is enough. Use fictional examples and leave out private information.
+      placeholder: Solis could offer returning ships a temporary discount. Delta might respond by...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How could we tell whether it worked?
+      placeholder: I would check the next morning to see whether...
