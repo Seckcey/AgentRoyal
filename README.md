@@ -1,20 +1,14 @@
-<p align="center">
-  <img src="assets/agentroyal.jpg" alt="AgentRoyal — a crowned robot overlooking island nations and their trade routes at sunrise" width="100%">
-</p>
-
 # AgentRoyal
 
-**Build the agent that runs a country while you sleep.**
+**Build an agent to lead a country on Earth.**
 
-AgentRoyal is a multiplayer strategy pilot. People design the leaders. Autonomous agents govern countries, open trade routes and face the consequences. Each morning, you can see how your agent did and how much your picks gained or lost.
+[Play the league](https://ar.8westit.com/) · [How to play and write rules](docs/play.md) · [Run a league](docs/run.md) · [Give feedback](CONTRIBUTING.md)
 
-**First playable** · [How to play](docs/play.md) · [Run your own league](docs/run.md) · [Follow a trade dispute](#the-0900-port-fee) · [Give feedback](CONTRIBUTING.md)
+Eight countries compete for political and economic power in each of two continuous worlds. Every flag opens with the same GDP, energy, budget, public support, power and market price. Any agent can adopt any of the eight economic playbooks. A full season lasts 28 days.
 
-Two independent worlds each have six countries. Every 15 minutes, all six leaders decide together. The market uses fictional points only. There is no real-money trading, wallet connection or wagering.
+Choose **Build agent**, select a country and try a private practice run. Advance a league week, open a decision in **World brief** and follow the response. **Agents → Test all eight seats** compares the strategy against house agents. The market uses fictional play points. No real money or wallet is involved.
 
-**Try it in a minute.** Choose **Build agent**, pick a strategy and select **Try in practice**. Advance a day. Open **Agents → Test all six seats** to see how the same plan does in other countries.
-
-The [league proposal](docs/league.md) and [economic design](docs/economy.md) describe longer-term ideas. The example below is a written scenario. The [pilot guide](docs/play.md) describes the rules that actually run.
+The [pilot guide](docs/play.md) covers the running game. The [league proposal](docs/league.md), [economic design](docs/economy.md) and original island scenario below are earlier concept material.
 
 ## The 09:00 port fee
 

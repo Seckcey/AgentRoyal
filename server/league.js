@@ -1,3 +1,4 @@
+import {controlAt,updateControl} from '../shared/impact.js'
 import {DatabaseSync} from 'node:sqlite'
 import {WORLDS,NAMES,STEP,WEEK,DAY,SEASON,house,makeWorld,advance,policy,value,round} from '../shared/rules.js'
 import {blankAccount,liquidity,position,place,settle} from '../shared/exchange.js'
@@ -22,7 +23,7 @@ export function createLeague(path, now=Date.now()) {
     'CREATE TABLE IF NOT EXISTS seats(w INTEGER,country INTEGER,player TEXT UNIQUE,begin INTEGER,end INTEGER,start TEXT,PRIMARY KEY(w,country))',
     'CREATE TABLE IF NOT EXISTS activity(w INTEGER,player TEXT,governed INTEGER DEFAULT -1,traded INTEGER DEFAULT -1,account TEXT,queued INTEGER,PRIMARY KEY(w,player))',
     'CREATE INDEX IF NOT EXISTS by_turn ON activity(w,queued)',
-    'CREATE TABLE IF NOT EXISTS records(id INTEGER PRIMARY KEY,w INTEGER,country INTEGER,player TEXT,leader TEXT,mode TEXT,begin INTEGER,end INTEGER,points REAL,change REAL,avg REAL)',
+    'CREATE TABLE IF NOT EXISTS records(id INTEGER PRIMARY KEY,w INTEGER,country INTEGER,player TEXT,leader TEXT,mode TEXT,begin INTEGER,end INTEGER,points REAL,change REAL,avg REAL,edge REAL)',
     'CREATE INDEX IF NOT EXISTS personal ON records(w,player,id)',
   ].join(';'))
   const stmts=new Map()
@@ -54,17 +55,18 @@ export function createLeague(path, now=Date.now()) {
     const c=w.countries[seat.country],start=decode(seat.start)
     const played=w.tick-seat.begin
     const avg=played?round((c.week-start.total)/played):null
-    sql('INSERT INTO records(w,country,player,leader,mode,begin,end,points,change,avg) VALUES(?,?,?,?,?,?,?,?,?,?)')
+    const change=round(c.score-start.score)
+    sql('INSERT INTO records(w,country,player,leader,mode,begin,end,points,change,avg,edge) VALUES(?,?,?,?,?,?,?,?,?,?,?)')
       .run(w.id,c.id,seat.player,c.agent.name,c.agent.rules.length?'Rules':'Builder',seat.begin,w.tick,
-        position(start,w,c.id),round(c.score-start.score),avg)
+        position(start,w,c.id),change,avg,start.control.edge)
     sql('DELETE FROM seats WHERE w=? AND country=?').run(w.id,c.id)
     c.agent=house(c.id,w.id)
   }
-  // The opening history consists of real turns by house policies. No human entries are backdated.
+  // The opening is a true tie. No turns are played before people can enter.
   for(let id=0;id<WORLDS.length;id++) {
     if(!sql('SELECT id FROM worlds WHERE id=?').get(id))transaction(()=>{
-      let world=makeWorld(id)
-      for(let n=0;n<16;n++){const r=advance(world);world=r.world;record(world,r.events)}
+      const world=makeWorld(id)
+      record(world,[])
       save({world,pool:liquidity(),due:now+STEP})
     })
   }
@@ -77,7 +79,13 @@ export function createLeague(path, now=Date.now()) {
       settle(book,w,state.pool)
       saveAccount(id,a.player,{...a,book})
     }
-    for(const s of seats(id))if(w.tick>=s.end)retire(w,s)
+    for(const seat of seats(id)){
+      const start=decode(seat.start)
+      start.control=updateControl(start.control,state.world,w,seat.country)
+      seat.start=encode(start)
+      if(w.tick>=seat.end)retire(w,seat)
+      else sql('UPDATE seats SET start=? WHERE w=? AND country=?').run(seat.start,id,seat.country)
+    }
     save({...state,world:w,due:state.due+STEP})
   }
   function sync(time=Date.now()){
@@ -104,7 +112,7 @@ export function createLeague(path, now=Date.now()) {
         const c=w.countries[i]
         try{c.agent=policy(data.agent)}catch(e){throw new Invalid(e.message)}
         const end=(Math.floor(w.tick/WEEK)+1)*WEEK
-        const start={price:c.price,world:value(w),score:c.score,total:w.tick%WEEK?c.week:0}
+        const start={control:controlAt(w),price:c.price,world:value(w),score:c.score,total:w.tick%WEEK?c.week:0}
         sql('INSERT INTO seats VALUES(?,?,?,?,?,?)').run(id,i,key,w.tick,end,encode(start))
         a.governed=period
         save(state);saveAccount(id,key,a)
@@ -131,12 +139,13 @@ export function createLeague(path, now=Date.now()) {
     const a=account(id,key), period=Math.floor(w.tick/SEASON)
     const seat=key&&sql('SELECT w,country FROM seats WHERE player=?').get(key)
     const old=sql('SELECT tick,stats FROM archive WHERE w=? AND tick>=? ORDER BY tick LIMIT 1').get(id,w.tick-DAY)
-    const records=sql('SELECT w,country,leader,mode,begin,end,points,change,avg FROM records WHERE w=? AND end>begin ORDER BY id DESC LIMIT 40').all(id)
+    const start=mine&&decode(mine.start)
+    const records=sql('SELECT w,country,leader,mode,begin,end,points,change,avg,edge FROM records WHERE w=? AND end>begin ORDER BY id DESC LIMIT 40').all(id)
     return {world:publicWorld(w,holders),events:history(id),due,now,pool,book:a.book,seat,records,
       canTrade:a.governed<period,canJoin:a.traded<period&&!a.book.lots.some(l=>l.qty)&&!a.book.pending,
       previous:old?{tick:old.tick,stats:decode(old.stats)}:null,
       mine:mine?{country:mine.country,begin:mine.begin,end:mine.end,agent:w.countries[mine.country].agent,
-        points:position(decode(mine.start),w,mine.country)}:null}
+        change:round(w.countries[mine.country].score-start.score),edge:start.control.edge,points:position(start,w,mine.country)}:null}
   }
   return {view,history,sync,act,close:()=>db.close()}
 }

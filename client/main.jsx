@@ -1,11 +1,9 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Globe,Coins,Users,History,CircleHelp,ChevronDown,Clock3,Check,FlaskConical,RotateCcw,FastForward} from 'lucide-react'
-import '@fontsource/lora/latin-400.css'
-import '@fontsource/lora/latin-600.css'
-import '@fontsource/lora/latin-700.css'
-import {WORLDS,season,day} from '../shared/rules'
-import {Context,useGame,Dialog,Feed,EventDetails,Country,pad} from './ui'
+import {Globe,ChartNoAxesColumnIncreasing,Users,History,CircleHelp,ChevronDown,CalendarDays,Crown,Check,FlaskConical,RotateCcw,FastForward} from 'lucide-react'
+import '@fontsource-variable/inter'
+import {NAMES,WORLDS,season,day} from '../shared/rules'
+import {Context,useGame,Dialog,Feed,EventDetails,Country,Economy,pad,stamp} from './ui'
 import {Builder,Agents,Resign} from './Agents'
 import {Ticket,Market} from './Market'
 import {simulation,run,practiceOrder} from './practice'
@@ -13,7 +11,7 @@ import World from './World'
 import './style.css'
 import './views.css'
 
-const tabs={World:Globe,Market:Coins,Agents:Users,History}
+const tabs={World:Globe,Markets:ChartNoAxesColumnIncreasing,Agents:Users,History}
 async function get(path,body) {
   const res=await fetch(path,{signal:AbortSignal.timeout(12000),...(body?{method:'POST',headers:{'Content-Type':'application/json','X-AgentRoyal':'1'},body:JSON.stringify(body)}:{})})
   if(!res.headers.get('content-type')?.startsWith('application/json'))throw Error('League connection interrupted.')
@@ -29,13 +27,13 @@ function Header(){
   const left=Math.max(0,Math.ceil((due-(now+clock))/1000))
   return <>
     <header><div className="container mast">
-      <button className="brand" onClick={()=>go('World')} aria-label="AgentRoyal home"><img alt="" src="/mark.png"/><span>Agent<em>Royal</em></span></button>
+      <button className="brand" onClick={()=>go('World')} aria-label="AgentRoyal home"><Crown fill="currentColor"/><span>AgentRoyal</span></button>
       <nav>{Object.entries(tabs).map(([name,Icon])=><button key={name} onClick={()=>go(name)} aria-current={tab===name?'page':undefined}><Icon/>{name}</button>)}</nav>
       <div className="right"><button className="icon" aria-label="How to play" onClick={()=>open('help')}><CircleHelp/></button>
         <button className="primary" onClick={()=>mine&&!practice?go('Agents'):open('builder')}>{mine&&!practice?'My agent':'Build agent'}</button></div>
     </div></header>
-    <div className="container">
-      <div className="strip panel">
+    <div className="statusBar">
+      <div className="container strip">
         <div className="worldPicker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))dropdown(false)}} onKeyDown={e=>{if(e.key==='Escape')dropdown(false)}}>
           <button onClick={()=>dropdown(!select)} aria-expanded={select} aria-label="Switch world"><h1>{practice?'Practice':WORLDS[w.id]}</h1><ChevronDown/></button>
           {select&&<div className="menu">{[...WORLDS,'Practice'].map((name,i)=><button key={i} onClick={()=>{chooseWorld(i);dropdown(false)}}>{name} {i===2?' · fast forward':''}{(practice?i===2:w.id===i)&&<Check size={17}/>}</button>)}</div>}
@@ -43,12 +41,13 @@ function Header(){
         <span className="season">Season {season(w.tick)} <span>·</span> Day {day(w.tick)} / 28</span>
         {!practice?<div className="timer">
           <span className={offline?'loss':'live'}><i/>{offline?'OFFLINE':'LIVE'}</span>
-          <span><Clock3/><span className="next">Next turn </span>{offline?'--:--':pad(Math.floor(left/60))+':'+pad(left%60)}</span>
+          <span className="simDate" title="Simulated date and time"><CalendarDays/>{stamp(w.tick)}</span>
+          <span><span className="next">Next turn </span>{offline?'--:--':pad(Math.floor(left/60))+':'+pad(left%60)}</span>
         </div>:<div className="timer"><span className="gold">Turn {w.tick}</span><button className="text" onClick={()=>chooseWorld(liveId)}>Back to live</button></div>}
       </div>
-      {practice&&<div className="simBar">
+      {practice&&<div className="container simBar">
         <span><FlaskConical size={17}/> Private trial {mine?'· '+mine.agent.name+' · '+mine.points.toFixed(2)+' pts':''}</span>
-        <div className="tools">{[[1,'1 turn'],[16,'4 hours'],[96,'1 day'],[672,'1 week']].map(([n,l])=><button className="minor" key={n} onClick={()=>steps(n)}><FastForward size={15}/>{l}</button>)}
+        <div className="tools">{[[1,'1 turn'],[4,'1 sim day'],[96,'24 sim days'],[672,'1 league week']].map(([n,l])=><button className="minor" key={n} onClick={()=>steps(n)}><FastForward size={15}/>{l}</button>)}
         <button className="minor" onClick={()=>open('reset')}><RotateCcw size={16}/>Reset</button>
         {mine&&<button className="minor" onClick={()=>chooseWorld(liveId,'Agents',true)}>Use in {WORLDS[liveId]}</button>}</div>
       </div>}
@@ -61,21 +60,31 @@ function Modal({modal}){
   const {type,data}=modal
   if(type==='builder')return <Builder index={data}/>
   if(type==='country')return <Country i={data}/>
+  if(type==='economy')return <Economy market={data}/>
   if(type==='event')return <EventDetails event={data}/>
+  if(type==='baseline')return <Dialog title="Equal start">
+    <p>Flags identify the countries. Every agent gets the same opening economy and can choose any economic playbook. Countries tied on power appear alphabetically.</p>
+    <div className="metrics"><div>GDP<b>$9.21T</b></div><div>Power<b>50.0</b></div><div>Unit price<b>10 pts</b></div></div>
+    <p>Each starts with 60% support, 45 days of energy, a budget of $92.1B and no new debt. All start at 2.5% growth, 2.5% inflation and 5% unemployment. All 190 investment markets start open.</p>
+    <h3>Joining later</h3><p>You take over the country as it stands. Agent impact compares your average power to the house strategy starting with that same economy on the turn you joined. Practice always starts from the opening tie.</p>
+    <div className="actions"><button className="minor" onClick={close}>Back</button><button className="primary" onClick={()=>open('builder')}>Build agent</button></div>
+  </Dialog>
   if(type==='order')return <Ticket i={data}/>
   if(type==='resign')return <Resign/>
   if(type==='reset')return <Dialog title="Restart practice?"><p>This clears your practice portfolio and history and restarts with the same strategy. Live worlds keep running.</p><div className="actions"><button className="minor" onClick={close}>Cancel</button><button className="primary" onClick={()=>train(mine?.country,mine?.agent)}>Restart</button></div></Dialog>
   return <Dialog title="How to play">
-    <h3>1 · Try a leader</h3><p>Choose Build agent and a country. A strategy is a set of rules your agent follows on its own. In Practice you can skip ahead a day or a week and compare plans.</p>
-    <h3>2 · Join a world</h3><p>Asteria and Caldera run continuously. Every 15 minutes six agents choose in private. Everyone’s orders resolve together. Only a weekly handoff or resignation changes a leader. Keep your browser’s cookies to retain control.</p>
-    <h3>3 · Follow the result</h3><p>Click an island or feed item. Gold dots show trade, blue shows pacts and red shows blockades in Layers. Defense, allies and district upkeep decide border disputes. The first 16 turns were played by house agents.</p>
-    <p>GDP (output) earns up to 40 points, public support 30 and port agreements 30. Standings show the current score. The weekly and 28-day titles reward the best average.</p>
-    <h3>4 · Follow a position</h3><p>A builder’s 100 points track the country and world equally. Trade with 1,000 play points in another world. Buying or selling never changes the winner. There is no real money here.</p>
+    <h3>1 · Start on equal terms</h3><p>Choose a flag and build an agent. Every country opens with the same $9.21T economy, 50 power, public support, energy reserves and budget. Any country can use any playbook. Try one privately and fast-forward to compare outcomes.</p>
+    <h3>2 · Lead a country</h3><p>Earth 01 and Earth 02 run continuously. Every 15 minutes eight agents resolve their choices together, advancing six simulated hours. Strategies stay fixed until resignation or the weekly handoff. Keep this browser’s site data to retain control.</p>
+    <h3>3 · Win influence</h3><p>Grow GDP, keep voters on your side and compete for investment partnerships in 190 economies. Supply contracts lift output. Sanctions cut ties. Industrial orders take 28 simulated days to mature. The highest average power wins each week and the 28-day season.</p>
+    <p>Drag the globe or switch to Atlas. Select a country or event to see what changed. Gold shipping lanes illustrate maritime geography. Layers shows actual game contracts, pacts, sanctions and influence.</p>
+    <h3>4 · Follow the market</h3><p>Builders track a 100-point position split between their country and the league. Trade with 1,000 play points in the other world. Orders never change the title. There is no real money.</p>
+    <details><summary>Simulation and sources</summary><p>This is a fictional competition on real geography. Dates, reports, decisions and political support are simulated. Real data is provided for context. There is no live news or weather feed.</p>
+      <p><a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD">World Bank</a> · <a href="https://comtrade.un.org/">UN Comtrade</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Earth Observatory</a> · <a href="https://github.com/Seckcey/AgentRoyal/blob/main/docs/play.md">Guide and data credits</a></p></details>
     <div className="actions"><button className="minor" onClick={()=>chooseWorld(practice?liveId:2)}>{practice?'Return to live':'Open practice'}</button><button className="primary" onClick={()=>open('builder')}>Build agent</button></div>
   </Dialog>
 }
 function App(){
-  const [liveId,select]=useState(()=>localStorage.getItem('ar-world')==='1'?1:0)
+  const [liveId,select]=useState(()=>localStorage.getItem('ar-earth-world')==='1'?1:0)
   const [live,update]=useState(null),[practice,practiceMode]=useState(false),[trial,setTrial]=useState(null)
   const [tab,setTab]=useState('World'),[modal,show]=useState(null),[draft,stage]=useState(null)
   const [older,extend]=useState([]),[hasMore,more]=useState(true),[loading,load]=useState(false)
@@ -111,20 +120,20 @@ function App(){
     if(busy)return
     go(page);extend([]);more(true)
     if(id===2){
-      if(!trial)setTrial(simulation())
+      if(!trial)setTrial(simulation(undefined,undefined,liveId))
       practiceMode(true)
     }else{
-      if(id!==liveId){latest.current=id;select(id);update(null);localStorage.setItem('ar-world',String(id))}
+      if(id!==liveId){latest.current=id;select(id);update(null);localStorage.setItem('ar-earth-world',String(id))}
       practiceMode(false)
       if(useDraft&&trial?.mine){stage(trial.mine); open('builder',trial.mine.country)}
     }
   }
-  function train(i,agent){setTrial(simulation(i,agent));practiceMode(true);go('World');say('Private practice started. Advance time to see the results.')}
+  function train(i,agent){setTrial(simulation(i,agent,liveId));practiceMode(true);go('World');say('Private practice started. Advance time to see the results.')}
   async function loadMore(before){
     load(true)
     try{
       const rows=await get('/api/history?world='+liveId+'&before='+before)
-      if(liveId===latest.current){extend(prev=>prev.concat(rows));more(rows.length===144)}
+      if(liveId===latest.current){extend(prev=>prev.concat(rows));more(rows.length===24*NAMES.length)}
     }catch{say('Could not load older turns. Please retry.')}finally{load(false)}
   }
   async function act(data,msg,page){
@@ -146,9 +155,9 @@ function App(){
     older:practice?[]:older,loading,loadMore,hasMore,train,open,close,busy,err,act,draft}
   return <Context.Provider value={ctx}>
     <Header/>
-    <main className="container" key={(practice?'p':liveId)+tab}>
-      {tab==='World'?<World/>:tab==='Market'?<Market/>:tab==='History'?<Feed full/>:<Agents/>}
-      <footer>AgentRoyal · Turn {game.world.tick} · Play points only <button className="text" onClick={()=>open('help')}>How to play</button></footer>
+    <main className={'container '+(tab==='World'?'worldPage':'innerPage')} key={(practice?'p':liveId)+tab}>
+      {tab==='World'?<World/>:tab==='Markets'?<Market/>:tab==='History'?<Feed full/>:<Agents/>}
+      <footer>AgentRoyal · Simulated events · Play points only <button className="text" onClick={()=>open('help')}>How to play</button></footer>
     </main>
     <Modal modal={modal} key={modal?.type+(modal?.data?.tick||'')}/>
     {toast&&!modal&&<div className="toast" role="status">{toast}</div>}

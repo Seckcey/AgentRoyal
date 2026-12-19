@@ -14,7 +14,7 @@ FROM node:24.22.1-alpine
 WORKDIR /game
 ARG REVISION=local
 LABEL org.opencontainers.image.revision=$REVISION
-ENV NODE_ENV=production PORT=3000 DB_PATH=/data/league.sqlite REVISION=$REVISION
+ENV NODE_ENV=production PORT=3000 DB_PATH=/data/earth-v1.sqlite REVISION=$REVISION
 RUN mkdir -p /data && chown node:node /data
 COPY --from=build /game/dist dist
 COPY --from=build /game/package.json package.json
