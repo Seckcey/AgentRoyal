@@ -1,0 +1,9 @@
+*
+!client/
+!server/
+!public/
+!test/
+!shared/
+!index.html
+!package.json
+!package-lock.json

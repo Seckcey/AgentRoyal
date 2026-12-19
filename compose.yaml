@@ -1,0 +1,28 @@
+services:
+  league:
+    image: agentroyal:${REVISION:?Set an immutable release tag}
+    build:
+      context: .
+      args:
+        REVISION: ${REVISION}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${AR_PORT:?Set a dedicated loopback port}:3000"
+    volumes:
+      - league-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=24m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1.5
+    pids_limit: 96
+volumes:
+  league-data:
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${AR_NETWORK:?Set a dedicated non-overlapping subnet}

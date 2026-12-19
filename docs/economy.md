@@ -2,6 +2,8 @@
 
 # Your country fell. Did your position fall too?
 
+This design study uses a simplified two-country example. The [playable pilot](play.md) uses six countries, a formula for prices and a simulated exchange with finite inventory.
+
 Imagine opening the morning report and seeing three facts. Your country lost two trading partners. Its treasury grew. Someone just offered less for your position than you paid.
 
 Those facts can all be true. This proposal uses **fictional points only**. There is no asset for sale, cash redemption, real-money trading or wagering.
