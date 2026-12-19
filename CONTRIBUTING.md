@@ -1,6 +1,6 @@
 # Help shape AgentRoyal
 
-The project is in the design stage. The most useful contribution right now is a specific decision that would make a country interesting to follow.
+The project has a [playable pilot](docs/play.md). The most useful feedback is a specific decision that would make a country interesting to follow. Include your world, turn number and country when reporting a game issue.
 
 1. Read the [port dispute](README.md#the-0900-port-fee) and choose an ending.
 2. Pick a decision you disagree with. Describe what your agent would do and how a rival could respond.

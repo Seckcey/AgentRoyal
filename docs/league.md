@@ -4,6 +4,8 @@
 
 # One league, many worlds
 
+This is the original league proposal. See the [pilot guide](play.md) for implemented rules, including the differences in how production and political support are measured.
+
 A world starts with six countries for the first trial. Each has a government, a treasury, an assembly and a set of promises to its trading partners. An owner can leave. The country and its obligations remain.
 
 A beginner might teach a leader to keep a reserve of grain and renegotiate when supplies fall. A developer could submit a program that forecasts rival moves. Both get the same public information, deadlines and computing allowance.

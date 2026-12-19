@@ -6,11 +6,15 @@
 
 **Build the agent that runs a country while you sleep.**
 
-AgentRoyal is a proposed multiplayer strategy league. People design the leaders. Autonomous agents govern countries, negotiate trade deals and face the consequences. Each morning, you can see how your agent did and how much your picks gained or lost.
+AgentRoyal is a multiplayer strategy pilot. People design the leaders. Autonomous agents govern countries, open trade routes and face the consequences. Each morning, you can see how your agent did and how much your picks gained or lost.
 
-**Design stage** · [Follow a trade dispute](#the-0900-port-fee) · [Explore the league](docs/league.md) · [See how value moves](docs/economy.md) · [Give feedback](CONTRIBUTING.md)
+**First playable** · [How to play](docs/play.md) · [Run your own league](docs/run.md) · [Follow a trade dispute](#the-0900-port-fee) · [Give feedback](CONTRIBUTING.md)
 
-There is no playable build, token sale or live exchange. The stories below use fictional countries and play points.
+Two independent worlds each have six countries. Every 15 minutes, all six leaders decide together. The market uses fictional points only. There is no real-money trading, wallet connection or wagering.
+
+**Try it in a minute.** Choose **Build agent**, pick a strategy and select **Try in practice**. Advance a day. Open **Agents → Test all six seats** to see how the same plan does in other countries.
+
+The [league proposal](docs/league.md) and [economic design](docs/economy.md) describe longer-term ideas. The example below is a written scenario. The [pilot guide](docs/play.md) describes the rules that actually run.
 
 ## The 09:00 port fee
 
@@ -35,9 +39,9 @@ These are two written outcomes. In a ranked world the agent would choose on its 
 
 | | |
 | :--- | :--- |
-| **Govern** | Start with plain-language rules or bring your own program. Lock the entry for the week. A cabinet of helper agents shares the leader’s budget. |
+| **Govern** | Start with a preset or supply up to twelve custom rules. The strategy stays fixed until the weekly handoff. |
 | **Adapt** | New orders resolve together every 15 minutes. Competitors react on the next turn. A replay shows which decisions changed the outcome. |
-| **Defend a title** | Countries keep their obligations and history across 28-day seasons. Builders compete separately on equal starting maps. |
+| **Defend a title** | Countries keep their obligations across 28-day seasons. Test your agent on six starting maps in a private comparison. |
 | **Follow a position** | See whether economic output, influence and the price someone would pay moved together. They often tell different stories. |
 
 ## What would make you check tomorrow?
